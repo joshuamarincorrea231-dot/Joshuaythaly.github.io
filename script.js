@@ -51,3 +51,18 @@ function openDay(day){
 document.getElementById('close').addEventListener('click',()=>modal.classList.add('hidden'));
 modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.add('hidden')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.add('hidden')});
+
+function actualizarContadorSiguienteDia(){
+ const ahora=new Date();
+ const manana=new Date(ahora);
+ manana.setDate(ahora.getDate()+1);
+ manana.setHours(0,0,0,0);
+ const diferencia=manana-ahora;
+ const h=String(Math.floor((diferencia/(1000*60*60))%24)).padStart(2,'0');
+ const m=String(Math.floor((diferencia/(1000*60))%60)).padStart(2,'0');
+ const s=String(Math.floor((diferencia/1000)%60)).padStart(2,'0');
+ const el=document.getElementById('countdown');
+ if(el){el.innerText=`🔒 Falta ${h}h ${m}m ${s}s para la siguiente sorpresa`;}
+}
+setInterval(actualizarContadorSiguienteDia,1000);
+actualizarContadorSiguienteDia();
