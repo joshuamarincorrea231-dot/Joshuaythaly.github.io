@@ -62,7 +62,7 @@ function actualizarContadorSiguienteDia(){
  const m=String(Math.floor((diferencia/(1000*60))%60)).padStart(2,'0');
  const s=String(Math.floor((diferencia/1000)%60)).padStart(2,'0');
  const el=document.getElementById('countdown');
- if(el){el.innerText=`🔒 Falta ${h}h ${m}m ${s}s para la siguiente sorpresa`;}
+ if(el){el.innerText=`🔒 Falta ${h}h ${m}m ${s}s para tu siguiente sorpresa, Aprenderas a esperar. `;}
 }
 setInterval(actualizarContadorSiguienteDia,1000);
 actualizarContadorSiguienteDia();
