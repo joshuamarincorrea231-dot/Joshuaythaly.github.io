@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>24 días contigo ❤️</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -11,12 +12,20 @@
     <p class="eyebrow">UN DICIEMBRE ESPECIAL</p>
     <h1>24 días contigo <span>♥</span></h1>
     <p class="subtitle">Cada día, una pequeña sorpresa para la persona que más quiero.</p>
+    
+    <!-- Contador regresivo -->
+    <div class="countdown-box" id="countdown">Calculando tiempo...</div>
+
     <div class="calendar" id="calendar"></div>
     <p class="bottom-note">Hecho con mucho amor, para ti. ✨</p>
   </main>
+
   <div class="modal hidden" id="modal" role="dialog" aria-modal="true">
-    <div class="modal-card"><button class="close" id="close" aria-label="Cerrar">×</button>
-      <p class="day-label" id="dayLabel"></p><h2 id="title"></h2><div id="content"></div>
+    <div class="modal-card">
+      <button class="close" id="close" aria-label="Cerrar">×</button>
+      <p class="day-label" id="dayLabel"></p>
+      <h2 id="title"></h2>
+      <div id="content"></div>
     </div>
   </div>
   <script src="script.js"></script>
