@@ -29,9 +29,8 @@ const surprises = [
 
 const calendar=document.getElementById('calendar'),modal=document.getElementById('modal');
 const today=new Date();
-// Para probar todos los días antes de diciembre, cambia PREVIEW a true. En diciembre,
-// las puertas se abren según el día del mes. Fuera de diciembre se muestran cerradas.
 const PREVIEW=false;
+
 for(let day=1;day<=24;day++){
  const btn=document.createElement('button');btn.className='door';btn.textContent=day;
  const unlocked=PREVIEW||(today.getMonth()===11&&today.getDate()>=day);
@@ -39,6 +38,7 @@ for(let day=1;day<=24;day++){
  else {btn.addEventListener('click',()=>openDay(day));}
  calendar.appendChild(btn);
 }
+
 function openDay(day){
  const s=surprises[day-1];document.getElementById('dayLabel').textContent=`DÍA ${day} · DICIEMBRE`;
  document.getElementById('title').textContent=s.title;const c=document.getElementById('content');c.innerHTML='';
@@ -48,10 +48,12 @@ function openDay(day){
  if(s.type==='video'){const v=document.createElement('video');v.controls=true;v.src=s.file;c.appendChild(v);const p=document.createElement('p');p.textContent=s.text;c.appendChild(p)}
  modal.classList.remove('hidden');
 }
+
 document.getElementById('close').addEventListener('click',()=>modal.classList.add('hidden'));
 modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.add('hidden')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.add('hidden')});
 
+// --- Contador Regresivo ---
 function actualizarContadorSiguienteDia(){
  const ahora=new Date();
  const manana=new Date(ahora);
@@ -62,7 +64,52 @@ function actualizarContadorSiguienteDia(){
  const m=String(Math.floor((diferencia/(1000*60))%60)).padStart(2,'0');
  const s=String(Math.floor((diferencia/1000)%60)).padStart(2,'0');
  const el=document.getElementById('countdown');
- if(el){el.innerText=`🔒 Falta ${h}h ${m}m ${s}s para tu siguiente sorpresa, Aprenderas a esperar. `;}
+ if(el){el.innerText=`🔒 Falta ${h}h ${m}m ${s}s para la siguiente sorpresa`;}
 }
 setInterval(actualizarContadorSiguienteDia,1000);
 actualizarContadorSiguienteDia();
+
+// --- Efecto Nieve Cayendo (Canvas) ---
+const canvas = document.getElementById('snowCanvas');
+if (canvas) {
+  const ctx = canvas.getContext('2d');
+  let width = canvas.width = window.innerWidth;
+  let height = canvas.height = window.innerHeight;
+
+  window.addEventListener('resize', () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  });
+
+  const numFlakes = 45;
+  const flakes = Array.from({ length: numFlakes }, () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    radius: Math.random() * 2.5 + 0.8,
+    speedY: Math.random() * 0.8 + 0.3,
+    speedX: Math.random() * 0.4 - 0.2,
+    opacity: Math.random() * 0.5 + 0.3
+  }));
+
+  function renderSnow() {
+    ctx.clearRect(0, 0, width, height);
+    flakes.forEach(f => {
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+      ctx.fill();
+
+      f.y += f.speedY;
+      f.x += f.speedX;
+
+      if (f.y > height) {
+        f.y = -5;
+        f.x = Math.random() * width;
+      }
+      if (f.x > width) f.x = 0;
+      if (f.x < 0) f.x = width;
+    });
+    requestAnimationFrame(renderSnow);
+  }
+  renderSnow();
+}
