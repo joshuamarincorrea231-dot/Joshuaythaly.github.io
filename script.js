@@ -28,8 +28,17 @@ const surprises = [
 ];
 
 const calendar=document.getElementById('calendar'),modal=document.getElementById('modal');
+const welcomeScreen=document.getElementById('welcomeScreen'),mainCalendar=document.getElementById('mainCalendar'),enterCalendarBtn=document.getElementById('enterCalendarBtn');
 const today=new Date();
 const PREVIEW=false;
+
+if(enterCalendarBtn&&welcomeScreen&&mainCalendar){
+ enterCalendarBtn.addEventListener('click',()=>{
+  welcomeScreen.classList.add('hidden');
+  mainCalendar.classList.remove('hidden');
+  window.scrollTo({top:0,behavior:'instant'});
+ });
+}
 
 for(let day=1;day<=24;day++){
  const btn=document.createElement('button');btn.className='door';btn.textContent=day;
