@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>24 días contigo 🤍</title>
+  
+  <!-- Fuentes elegantes (Playfair Display y Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -26,15 +32,18 @@
   <main class="hidden" id="mainCalendar">
     <p class="eyebrow">UN DICIEMBRE ESPECIAL</p>
     <h1>24 días contigo <span>🤍</span></h1>
-    <p class="subtitle">Cada día, una pequeña sorpresa para la persona que más quiero.</p>
+    <p class="subtitle">Cada día, una pequeña sorpresa para la persona que más amo.</p>
     
     <!-- Contador regresivo -->
     <div class="countdown-box" id="countdown">Calculando tiempo...</div>
 
+    <!-- Contenedor del calendario (el renderizado 3D de script.js se insertará aquí) -->
     <div class="calendar" id="calendar"></div>
+    
     <p class="bottom-note">Hecho con mucho amor, para ti. ✨</p>
   </main>
 
+  <!-- Modal para mostrar fotos, cartas o detalles al abrir cada día -->
   <div class="modal hidden" id="modal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <button class="close" id="close" aria-label="Cerrar">×</button>
@@ -43,6 +52,7 @@
       <div id="content"></div>
     </div>
   </div>
+
   <script src="script.js"></script>
 </body>
 </html>
