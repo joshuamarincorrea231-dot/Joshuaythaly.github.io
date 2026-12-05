@@ -105,7 +105,7 @@ if (canvas) {
     flakes.forEach(f => {
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+      ctx.fillStyle = `rgba(184, 125, 40, ${f.opacity * 0.55})`;
       ctx.fill();
 
       f.y += f.speedY;
