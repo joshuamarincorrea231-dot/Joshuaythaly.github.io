@@ -27,55 +27,134 @@ const surprises = [
  {title:'Feliz Navidad Y Cupon De Regalo De Navidad❤️',type:'image',file:'Regalo-de-navidad.jpg',text:'Feliz Navidad, mi amor. Espero que este pequeño calendario te haya hecho sonreír. Te quiero muchísimo y deseo que sigamos creando recuerdos, riéndonos, acompañándonos y te dejo un pqñoo cuponcito para el regalo que te planee para este dia especial. ❤️'}
 ];
 
-const calendar=document.getElementById('calendar'),modal=document.getElementById('modal');
-const welcomeScreen=document.getElementById('welcomeScreen'),mainCalendar=document.getElementById('mainCalendar'),enterCalendarBtn=document.getElementById('enterCalendarBtn');
-const today=new Date();
-const PREVIEW=false;
+const calendar = document.getElementById('calendar');
+const modal = document.getElementById('modal');
+const welcomeScreen = document.getElementById('welcomeScreen');
+const mainCalendar = document.getElementById('mainCalendar');
+const enterCalendarBtn = document.getElementById('enterCalendarBtn');
+const today = new Date();
+const PREVIEW = false;
 
-if(enterCalendarBtn&&welcomeScreen&&mainCalendar){
- enterCalendarBtn.addEventListener('click',()=>{
-  welcomeScreen.classList.add('hidden');
-  mainCalendar.classList.remove('hidden');
-  window.scrollTo({top:0,behavior:'instant'});
- });
+if (enterCalendarBtn && welcomeScreen && mainCalendar) {
+  enterCalendarBtn.addEventListener('click', () => {
+    welcomeScreen.classList.add('hidden');
+    mainCalendar.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
 }
 
-for(let day=1;day<=24;day++){
- const btn=document.createElement('button');btn.className='door';btn.textContent=day;
- const unlocked=PREVIEW||(today.getMonth()===11&&today.getDate()>=day);
- if(!unlocked){btn.classList.add('locked');btn.textContent='🔒';btn.title='Esta sorpresa se abre el '+day+' de diciembre';}
- else {btn.addEventListener('click',()=>openDay(day));}
- calendar.appendChild(btn);
+for (let day = 1; day <= 24; day++) {
+  const unlocked = PREVIEW || (today.getMonth() === 11 && today.getDate() >= day);
+
+  const card = document.createElement('div');
+  card.className = `card-day ${unlocked ? 'unlocked' : 'locked'}`;
+  if (!unlocked) {
+    card.title = `Esta sorpresa se abre el ${day} de diciembre`;
+  }
+
+  card.innerHTML = `
+    <div class="card-inner">
+      <div class="card-front">
+        ${
+          unlocked
+            ? `<span class="day-number">${day}</span><span class="sparkle">✦</span>`
+            : `<span class="lock-icon">🔒</span><span class="sparkle">✦</span>`
+        }
+      </div>
+      <div class="card-back">
+        <span class="surprise-preview">${unlocked ? '✨ ¡Abrir!' : '🔒 Bloqueado'}</span>
+      </div>
+    </div>
+  `;
+
+  if (unlocked) {
+    card.addEventListener('click', () => {
+      card.classList.toggle('flipped');
+      setTimeout(() => {
+        openDay(day);
+      }, 650);
+    });
+  }
+
+  calendar.appendChild(card);
 }
 
-function openDay(day){
- const s=surprises[day-1];document.getElementById('dayLabel').textContent=`DÍA ${day} · DICIEMBRE`;
- document.getElementById('title').textContent=s.title;const c=document.getElementById('content');c.innerHTML='';
- if(s.type==='text'){const p=document.createElement('p');p.textContent=s.text;c.appendChild(p)}
- if(s.type==='image'){const img=document.createElement('img');img.src=s.file;img.alt='Recuerdo';c.appendChild(img);if(s.text){const p=document.createElement('p');p.textContent=s.text;c.appendChild(p)}}
- if(s.type==='audio'){const a=document.createElement('audio');a.controls=true;a.src=s.file;c.appendChild(a);const p=document.createElement('p');p.textContent=s.text;c.appendChild(p)}
- if(s.type==='video'){const v=document.createElement('video');v.controls=true;v.src=s.file;c.appendChild(v);const p=document.createElement('p');p.textContent=s.text;c.appendChild(p)}
- modal.classList.remove('hidden');
+function openDay(day) {
+  const s = surprises[day - 1];
+  const mediaPath = s.file ? `media/${s.file}` : '';
+
+  document.getElementById('dayLabel').textContent = `DÍA ${day} · DICIEMBRE`;
+  document.getElementById('title').textContent = s.title;
+
+  const c = document.getElementById('content');
+  c.innerHTML = '';
+
+  if (s.type === 'text') {
+    const p = document.createElement('p');
+    p.textContent = s.text;
+    c.appendChild(p);
+  }
+  if (s.type === 'image') {
+    const img = document.createElement('img');
+    img.src = mediaPath;
+    img.alt = s.title || 'Recuerdo';
+    c.appendChild(img);
+    if (s.text) {
+      const p = document.createElement('p');
+      p.textContent = s.text;
+      c.appendChild(p);
+    }
+  }
+  if (s.type === 'audio') {
+    const a = document.createElement('audio');
+    a.controls = true;
+    a.src = mediaPath;
+    c.appendChild(a);
+    if (s.text) {
+      const p = document.createElement('p');
+      p.textContent = s.text;
+      c.appendChild(p);
+    }
+  }
+  if (s.type === 'video') {
+    const v = document.createElement('video');
+    v.controls = true;
+    v.src = mediaPath;
+    c.appendChild(v);
+    if (s.text) {
+      const p = document.createElement('p');
+      p.textContent = s.text;
+      c.appendChild(p);
+    }
+  }
+
+  modal.classList.remove('hidden');
 }
 
-document.getElementById('close').addEventListener('click',()=>modal.classList.add('hidden'));
-modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.add('hidden')});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.add('hidden')});
+document.getElementById('close').addEventListener('click', () => modal.classList.add('hidden'));
+modal.addEventListener('click', e => {
+  if (e.target === modal) modal.classList.add('hidden');
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') modal.classList.add('hidden');
+});
 
 // --- Contador Regresivo ---
-function actualizarContadorSiguienteDia(){
- const ahora=new Date();
- const manana=new Date(ahora);
- manana.setDate(ahora.getDate()+1);
- manana.setHours(0,0,0,0);
- const diferencia=manana-ahora;
- const h=String(Math.floor((diferencia/(1000*60*60))%24)).padStart(2,'0');
- const m=String(Math.floor((diferencia/(1000*60))%60)).padStart(2,'0');
- const s=String(Math.floor((diferencia/1000)%60)).padStart(2,'0');
- const el=document.getElementById('countdown');
- if(el){el.innerText=`🔒 Falta ${h}h ${m}m ${s}s para la siguiente sorpresa`;}
+function actualizarContadorSiguienteDia() {
+  const ahora = new Date();
+  const manana = new Date(ahora);
+  manana.setDate(ahora.getDate() + 1);
+  manana.setHours(0, 0, 0, 0);
+  const diferencia = manana - ahora;
+  const h = String(Math.floor((diferencia / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+  const m = String(Math.floor((diferencia / (1000 * 60)) % 60)).padStart(2, '0');
+  const s = String(Math.floor((diferencia / 1000) % 60)).padStart(2, '0');
+  const el = document.getElementById('countdown');
+  if (el) {
+    el.innerText = `🔒 Falta ${h}h ${m}m ${s}s para la siguiente sorpresa`;
+  }
 }
-setInterval(actualizarContadorSiguienteDia,1000);
+setInterval(actualizarContadorSiguienteDia, 1000);
 actualizarContadorSiguienteDia();
 
 // --- Efecto Nieve Cayendo (Canvas) ---
